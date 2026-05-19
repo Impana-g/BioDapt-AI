@@ -1,0 +1,19 @@
+BioDapt — Model Training Report
+=================================
+Dataset      : 250 rows, 8 materials
+Train/Test   : 75% / 25%
+
+CLASSIFIER (Multi-label Random Forest)
+  F1 macro   : 0.9924
+  F1 micro   : 0.9958
+  F1 samples : 0.9968
+
+REGRESSOR (Gradient Boosting — biodegradation time)
+  R² Score   : 0.7957
+  MAE        : 42.50 days
+  CV R² (5-fold): 0.7677 ± 0.0610
+
+Files saved:
+  models/classifier.pkl
+  models/regressor.pkl
+  models/label_encoder.pkl

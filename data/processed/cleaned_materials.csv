@@ -1,4 +1,4 @@
-material_name,tensile,elongation,wvp,cost,temp_resist,disposal_condition,biodeg_compost,app_food,app_pharma,app_ecommerce,app_industrial,source,notes
+name,tensile,elongation,wvp,cost,temp_resist,disposal_condition,biodeg_compost,app_food,app_pharma,app_ecommerce,app_industrial,source,notes
 Chitosan,42.01,13.45,24.313,4.3,76.2,compost,81,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
 PHA,42.96,13.69,8.323,5.24,81.6,landfill,312,1,1,0,0,anchor_literature,Only material truly marine biodegradable. Premium cost.
 PHA,47.02,10.38,7.193,6.0,88.6,marine,62,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
