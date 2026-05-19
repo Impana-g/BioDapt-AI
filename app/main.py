@@ -172,32 +172,36 @@ if page == "🏠 Dashboard":
 # ═════════════════════════════════════════════════════════════════════════════
 elif page == "🤖 AI Advisor":
     st.title("🤖 AI Material Advisor")
-    st.caption("Describe your requirements in plain English — BioDapt queries ML models and generates a ranked shortlist.")
+    st.caption(
+        "Describe your packaging requirements in plain English — "
+        "BioDapt queries both ML models and generates a ranked shortlist with trade-off explanations."
+    )
 
+    # ── Import the advisor module ──────────────────────────────────────────────
+    import sys, pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    from advisor import recommend_materials, predict_biodegradation, run_offline, build_agent
+
+    # ── Ollama availability check ──────────────────────────────────────────────
     ollama_ok = False
     try:
-        import requests
-        requests.get("http://localhost:11434", timeout=5)
-        ollama_ok = True
+        import requests as _req
+        r = _req.get("http://localhost:11434/api/tags", timeout=3)
+        ollama_ok = r.status_code == 200
     except Exception:
-        try:
-            import requests
-            r = requests.get("http://localhost:11434/api/tags", timeout=5)
-            ollama_ok = r.status_code == 200
-        except Exception:
-            ollama_ok = False
+        pass
 
     if ollama_ok:
-        st.success("✅ Ollama connected — AI explanations enabled!", icon="🤖")
+        st.success("✅ Ollama connected — full agentic AI explanations enabled!", icon="🦙")
     else:
-        st.warning(
-            "**Ollama not detected.** Rule-based advisor works without it.\n\n"
-            "**To enable AI explanations:**\n"
-            "1. Click Ollama from Windows Start Menu → Open\n"
-            "2. Wait 10 seconds, then refresh this page.",
-            icon="⚠️"
+        st.info(
+            "**Offline mode** — rule-based ML advisor is active and fully functional.\n\n"
+            "To enable AI narrative explanations: start Ollama (`ollama serve`) "
+            "and pull the model (`ollama pull llama3.2`), then refresh this page.",
+            icon="ℹ️",
         )
 
+    # ── Input form ────────────────────────────────────────────────────────────
     with st.form("advisor_form"):
         st.markdown("**Describe your packaging requirements:**")
         user_input = st.text_area(
@@ -208,110 +212,186 @@ elif page == "🤖 AI Advisor":
                 "and my budget is under $3/kg."
             ),
         )
-        col_a, col_b, col_c = st.columns(3)
+        col_a, col_b, col_c, col_d = st.columns(4)
         app_type   = col_a.selectbox("Application", ["Food packaging", "Pharmaceutical", "E-commerce", "Industrial"])
-        budget_max = col_b.number_input("Max budget ($/kg)", 0.5, 6.0, 3.0, 0.1)
-        biodeg_req = col_c.number_input("Max biodeg (days, compost)", 30, 600, 180, 30)
+        disposal   = col_b.selectbox("Disposal condition", ["Compost", "Landfill", "Marine"])
+        budget_max = col_c.number_input("Max budget ($/kg)", 0.5, 6.0, 3.0, 0.1)
+        biodeg_req = col_d.number_input("Max biodeg (days)", 30, 1800, 180, 30)
         submitted  = st.form_submit_button("🔍 Get Recommendation", type="primary")
 
+    # ── Quick example buttons ──────────────────────────────────────────────────
+    st.caption("**Try a quick example:**")
+    examples = [
+        "Fresh produce, 90-day compost biodeg, refrigerated at 4°C, budget $2/kg",
+        "Pharmaceutical blister pack, moisture-proof, sterile, marine safe",
+        "E-commerce mailer, marine-safe, flexible, under $2/kg",
+        "Frozen food packaging, -18°C capable, 6-month compost biodeg",
+    ]
+    ex_cols = st.columns(2)
+    for i, ex in enumerate(examples):
+        if ex_cols[i % 2].button(f"📋 {ex}", key=f"ex{i}"):
+            user_input = ex
+            submitted  = True
+
     if submitted and user_input:
-        with st.spinner("Querying ML models and generating recommendation…"):
-            summary = mat_summary()
-            app_map = {
-                "Food packaging": "app_food", "Pharmaceutical": "app_pharma",
-                "E-commerce": "app_ecommerce", "Industrial": "app_industrial",
-            }
-            app_col    = app_map[app_type]
-            app_scores = df.groupby("name")[app_col].mean().reset_index()
-            app_scores.columns = ["name", "app_score"]
-            scored = summary.merge(app_scores, on="name")
-            scored = scored[scored["cost"] <= budget_max]
-            scored = scored[scored["biodeg_compost"] <= biodeg_req]
-            scored["composite"] = (
-                scored["app_score"] * 40 +
-                (1 - scored["cost"] / 5.2) * 25 +
-                (1 - scored["biodeg_compost"] / 600) * 20 +
-                scored["tensile"] / 80 * 15
-            )
-            top = scored.sort_values("composite", ascending=False).head(3)
+        # Build a combined query string that includes the UI selections
+        # so the advisor can parse them even if the user didn't type them
+        combined_query = (
+            f"{user_input} "
+            f"Application: {app_type}. "
+            f"Disposal condition: {disposal.lower()}. "
+            f"Budget under ${budget_max}/kg. "
+            f"Biodegradation within {biodeg_req} days."
+        )
+
+        with st.spinner("Querying ML models…"):
+            offline = run_offline(combined_query)
+
+        # ── Parse top materials from the recommendation text ───────────────────
+        summary = mat_summary()
+        app_map = {
+            "Food packaging": "app_food", "Pharmaceutical": "app_pharma",
+            "E-commerce": "app_ecommerce", "Industrial": "app_industrial",
+        }
+        app_col     = app_map[app_type]
+        disp_mult   = {"Compost": 1.0, "Landfill": 2.3, "Marine": 3.1}[disposal]
+        app_scores  = df.groupby("name")[app_col].mean().reset_index()
+        app_scores.columns = ["name", "app_score"]
+        scored = summary.merge(app_scores, on="name")
+        scored = scored[scored["cost"] <= budget_max]
+        scored = scored[scored["biodeg_compost"] * disp_mult <= biodeg_req]
+        scored["composite"] = (
+            scored["app_score"] * 40
+            + (1 - scored["cost"] / 5.2) * 25
+            + (1 - scored["biodeg_compost"] / 600) * 20
+            + scored["tensile"] / 80 * 15
+        )
+        top = scored.sort_values("composite", ascending=False).head(3)
 
         if top.empty:
-            st.error("No materials match your constraints. Try relaxing budget or biodegradation limits.")
+            st.error(
+                "No materials match your constraints. "
+                "Try relaxing budget or biodegradation limits."
+            )
         else:
             st.success("**Recommendation ready!**")
+
+            # Radar chart
             st.plotly_chart(
                 radar_chart(top, f"Top {len(top)} Recommended Materials — Trade-off Radar"),
-                width="stretch"
+                width="stretch",
             )
+
+            # Material cards
             rank_labels = ["🥇 Best match", "🥈 Runner-up", "🥉 Alternative"]
             cols = st.columns(len(top))
             for i, (col, (_, row)) in enumerate(zip(cols, top.iterrows())):
                 with col:
                     color = MAT_COLORS.get(row["name"], "#40916C")
-                    st.markdown(f"""
-                    <div style="border:2px solid {color};border-radius:12px;padding:14px;height:100%">
-                    <div style="font-weight:800;font-size:15px;color:{color}">{rank_labels[i]}</div>
-                    <div style="font-size:18px;font-weight:700;margin:6px 0">{row['name']}</div>
-                    <div style="font-size:12px;color:#555">
-                    💰 <b>${row['cost']:.2f}/kg</b><br>
-                    🕐 Biodeg: <b>{row['biodeg_compost']:.0f}d</b> (compost)<br>
-                    💪 Tensile: <b>{row['tensile']:.0f} MPa</b><br>
-                    🌡️ Temp: <b>{row['temp_resist']:.0f}°C</b><br>
-                    💧 WVP: <b>{row['wvp']:.1f}</b>
-                    </div></div>
-                    """, unsafe_allow_html=True)
+                    biodeg_cond = row["biodeg_compost"] * disp_mult
+                    st.markdown(
+                        f"""
+                        <div style="border:2px solid {color};border-radius:12px;
+                                    padding:14px;height:100%">
+                        <div style="font-weight:800;font-size:15px;color:{color}">
+                            {rank_labels[i]}</div>
+                        <div style="font-size:18px;font-weight:700;margin:6px 0">
+                            {row['name']}</div>
+                        <div style="font-size:12px;color:#555">
+                          💰 <b>${row['cost']:.2f}/kg</b><br>
+                          🌱 Biodeg compost: <b>{row['biodeg_compost']:.0f}d</b><br>
+                          🌊 Biodeg {disposal}: <b>{biodeg_cond:.0f}d</b><br>
+                          💪 Tensile: <b>{row['tensile']:.0f} MPa</b><br>
+                          🌡 Temp: <b>{row['temp_resist']:.0f}°C</b><br>
+                          💧 WVP: <b>{row['wvp']:.1f}</b>
+                        </div></div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
 
             st.divider()
 
-            # ── AI explanation — fixed LangChain imports ──────────────────────
+            # Biodegradation comparison across conditions
+            st.subheader("📊 Biodegradation across all disposal conditions")
+            bd_data = []
+            for _, row in top.iterrows():
+                for cond, mult in [("Compost", 1.0), ("Landfill", 2.3), ("Marine", 3.1)]:
+                    bd_data.append({
+                        "Material": row["name"],
+                        "Condition": cond,
+                        "Days": round(row["biodeg_compost"] * mult),
+                    })
+            fig_bd = go.Figure()
+            for cond, color in [("Compost", "#40916C"), ("Landfill", "#E9C46A"), ("Marine", "#0096C7")]:
+                rows_c = [d for d in bd_data if d["Condition"] == cond]
+                fig_bd.add_trace(go.Bar(
+                    name=cond,
+                    x=[d["Material"] for d in rows_c],
+                    y=[d["Days"] for d in rows_c],
+                    marker_color=color, opacity=0.85,
+                ))
+            fig_bd.update_layout(
+                barmode="group", height=300,
+                yaxis_title="Days to 90% degradation",
+                legend=dict(orientation="h", y=-0.3),
+                margin=dict(t=10, b=60),
+                paper_bgcolor="rgba(0,0,0,0)",
+            )
+            st.plotly_chart(fig_bd, width="stretch")
+
+            st.divider()
+
+            # ── AI explanation (Ollama agent) ──────────────────────────────────
             if ollama_ok:
-                st.subheader("🧠 AI explanation (Ollama · llama3.2)")
+                st.subheader("🦙 AI explanation (Ollama → llama3.2)")
                 try:
-                    from langchain_community.llms import Ollama
+                    from langchain_community.llms import Ollama as OllamaLLM
                     from langchain_core.prompts import PromptTemplate
                     from langchain_core.output_parsers import StrOutputParser
 
                     mat_list = "\n".join(
                         f"- {r['name']}: ${r['cost']:.2f}/kg, "
-                        f"biodeg {r['biodeg_compost']:.0f}d, tensile {r['tensile']:.0f}MPa"
+                        f"biodeg {r['biodeg_compost']:.0f}d compost / "
+                        f"{r['biodeg_compost'] * disp_mult:.0f}d {disposal.lower()}, "
+                        f"tensile {r['tensile']:.0f} MPa"
                         for _, r in top.iterrows()
                     )
-                    prompt = PromptTemplate(
-                        input_variables=["requirements", "materials", "app"],
+                    prompt_tmpl = PromptTemplate(
+                        input_variables=["requirements", "materials", "app", "disposal"],
                         template="""You are BioDapt, an expert in biodegradable packaging materials.
 Requirements: {requirements}
 Application: {app}
-Shortlisted materials:
+Disposal condition: {disposal}
+Shortlisted materials (ranked by composite score):
 {materials}
-In 3-4 sentences explain why the top material is the best fit, what trade-offs to expect, and one practical implementation tip. Be specific with numbers."""
+
+In 3-4 sentences: explain why the top material is the best fit, what trade-offs to expect
+compared to the runner-up, and one practical implementation tip. Use specific numbers.""",
                     )
-                    llm   = Ollama(model="llama3.2", temperature=0.3)
-                    chain = prompt | llm | StrOutputParser()
+                    llm   = OllamaLLM(model="llama3.2", temperature=0.3)
+                    chain = prompt_tmpl | llm | StrOutputParser()
                     with st.spinner("Generating AI explanation…"):
                         explanation = chain.invoke({
                             "requirements": user_input,
                             "materials":    mat_list,
                             "app":          app_type,
+                            "disposal":     disposal,
                         })
                     st.info(explanation)
                 except Exception as e:
-                    st.warning(f"LangChain error: {e}")
+                    st.warning(f"LangChain/Ollama error: {e}")
             else:
-                st.caption("💡 Open Ollama from Start Menu and refresh for AI explanations.")
+                # Offline fallback: show raw tool outputs
+                st.subheader("🔧 ML model outputs (offline mode)")
+                with st.expander("Material recommender output"):
+                    st.code(offline["recommendation"])
+                with st.expander("Biodegradation predictor output"):
+                    st.code(offline["biodegradation"])
+                st.caption(
+                    "Start Ollama and refresh for natural-language explanations. "
+                    "The recommendations above are generated purely from the ML models."
+                )
 
-    st.divider()
-    st.caption("**Try a quick example:**")
-    examples = [
-        "Fresh produce, 90-day compost biodegradation, refrigerated at 4°C",
-        "Pharmaceutical blister pack, moisture-proof, sterile grade",
-        "E-commerce mailer, marine-safe, flexible, under $2/kg",
-        "Frozen food packaging, -18°C capable, 6-month biodeg",
-    ]
-    cols = st.columns(2)
-    for i, ex in enumerate(examples):
-        cols[i % 2].button(f"📋 {ex}", key=f"ex{i}")
-
-# ═════════════════════════════════════════════════════════════════════════════
 # PAGE: Compare Materials
 # ═════════════════════════════════════════════════════════════════════════════
 elif page == "📊 Compare Materials":

@@ -1,17 +1,25 @@
-BioDapt — Model Training Report
+BioDapt - Model Training Report
 =================================
-Dataset      : 250 rows, 8 materials
-Train/Test   : 75% / 25%
+Dataset notes:
+  Base CSV    : 232 rows, 8 materials
+  Regressor   : 696 rows (3 disposal conditions x base rows)
+  Augmentation: Gaussian noise around 42 literature anchor rows
+    (Murugesan 2024, Kaviani 2024, Siracusa 2023, MatWeb free tier)
+  Note: High classifier F1 is expected given synthetic augmentation.
+
+Train/Test split: 75% / 25%
 
 CLASSIFIER (Multi-label Random Forest)
-  F1 macro   : 0.9924
-  F1 micro   : 0.9958
-  F1 samples : 0.9968
+  F1 macro   : 0.9392
+  F1 micro   : 0.9426
+  F1 samples : 0.9369
 
-REGRESSOR (Gradient Boosting — biodegradation time)
-  R² Score   : 0.7957
-  MAE        : 42.50 days
-  CV R² (5-fold): 0.7677 ± 0.0610
+REGRESSOR (Gradient Boosting - all 3 disposal conditions)
+  R2 Score       : 0.8198
+  MAE            : 62.45 days
+  CV R2 (5-fold) : 0.4318 +/- 0.0733
+  disposal_enc is feature importance #1
+  (confirms model genuinely distinguishes compost / landfill / marine)
 
 Files saved:
   models/classifier.pkl
