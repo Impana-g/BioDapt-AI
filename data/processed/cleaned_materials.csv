@@ -1,251 +1,233 @@
-name,tensile,elongation,wvp,cost,temp_resist,disposal_condition,biodeg_compost,app_food,app_pharma,app_ecommerce,app_industrial,source,notes
-Chitosan,42.01,13.45,24.313,4.3,76.2,compost,81,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PHA,42.96,13.69,8.323,5.24,81.6,landfill,312,1,1,0,0,anchor_literature,Only material truly marine biodegradable. Premium cost.
-PHA,47.02,10.38,7.193,6.0,88.6,marine,62,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PLA,51.09,4.24,9.294,1.85,61.9,compost,164,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,40.65,17.78,6.824,5.82,76.7,marine,121,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-NFC,84.12,9.4,8.809,5.3,87.9,marine,649,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PBAT,24.0,701.09,17.551,2.02,51.0,landfill,328,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-NFC,94.56,5.38,7.328,3.9,87.8,landfill,466,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PHA,51.68,24.22,7.336,4.94,82.0,compost,117,1,1,0,0,anchor_literature,Only material truly marine biodegradable. Premium cost.
-PHA,39.27,8.55,11.718,5.42,83.9,compost,142,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PBAT,21.6,548.86,20.293,2.35,58.5,compost,144,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PBAT,17.95,578.55,20.761,1.88,59.1,compost,180,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PBS,39.76,328.91,23.975,3.76,106.6,landfill,298,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-Cellulose Acetate,52.0,21.11,18.335,2.53,76.4,compost,96,1,1,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-PLA,50.27,9.09,14.31,2.03,62.4,landfill,361,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PBS,35.36,212.64,21.327,3.7,96.1,landfill,206,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PBAT,21.01,512.09,17.805,2.11,54.2,landfill,321,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-TPS,18.64,51.3,37.239,1.21,51.5,landfill,89,0,0,1,0,anchor_literature,Cheapest option. Avoid moist environments without coating.
-NFC,98.68,5.59,9.039,5.24,96.2,compost,275,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-NFC,88.08,5.43,3.828,4.81,91.6,compost,266,0,1,0,1,anchor_literature,Best mechanical strength. Longer degradation. Heavy-duty use.
-Cellulose Acetate,47.38,18.29,21.808,3.17,69.6,marine,402,1,1,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-Chitosan,33.8,11.89,13.61,3.62,73.1,landfill,244,1,1,0,0,anchor_literature,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-TPS,22.45,46.98,41.315,0.77,46.5,marine,232,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PLA,69.54,3.05,12.348,2.26,63.6,compost,182,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-NFC,68.29,8.43,5.002,3.71,87.6,compost,276,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,53.94,2.52,11.106,1.9,63.5,landfill,372,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PLA,60.37,5.51,19.336,2.32,59.4,marine,691,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,33.38,16.62,8.382,5.76,82.8,compost,106,1,1,0,0,anchor_literature,Only material truly marine biodegradable. Premium cost.
-PBAT,13.34,674.16,19.602,2.31,59.1,compost,160,1,0,0,0,anchor_literature,Most flexible. Often blended with PLA. Good for films and bags.
-TPS,18.12,39.31,26.708,0.87,53.7,compost,53,1,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PBAT,14.57,665.22,14.407,1.71,59.3,landfill,311,1,0,0,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PBS,40.47,252.95,18.939,3.23,106.9,marine,288,1,0,0,1,anchor_literature,Good thermal resistance. Flexible. Higher temp than PLA.
-Chitosan,39.31,13.94,20.221,4.18,75.2,marine,363,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PBS,32.41,268.68,20.757,3.58,109.9,landfill,204,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-NFC,78.71,11.38,6.685,5.15,95.0,landfill,554,0,1,0,1,anchor_literature,Best mechanical strength. Longer degradation. Heavy-duty use.
-PHA,41.72,9.47,8.584,5.43,75.6,compost,119,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-Chitosan,43.55,13.92,22.812,4.31,79.4,compost,97,1,0,0,0,anchor_literature,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PBAT,13.88,501.27,22.043,2.19,54.7,landfill,314,1,0,0,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-NFC,73.64,3.95,10.217,4.37,91.7,landfill,439,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-Chitosan,34.17,13.06,23.46,4.45,69.5,compost,71,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-TPS,23.03,32.59,29.109,1.07,49.5,landfill,152,1,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PHA,50.21,22.76,7.8,4.66,82.9,compost,99,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PHA,38.18,12.68,15.553,4.61,83.4,compost,133,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-NFC,62.5,4.86,5.545,4.69,92.0,marine,457,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PBS,30.07,283.3,19.36,2.75,93.5,compost,98,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-TPS,34.58,48.08,26.452,1.18,57.5,compost,67,1,0,1,0,anchor_literature,Cheapest option. Avoid moist environments without coating.
-Chitosan,52.0,11.33,24.994,3.88,77.0,compost,114,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PLA,60.96,4.29,10.447,2.39,64.5,landfill,431,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-NFC,85.68,10.27,9.627,4.92,89.5,compost,280,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-Cellulose Acetate,42.55,18.32,27.714,3.1,75.0,compost,66,1,0,1,0,anchor_literature,Widely available. Good clarity for display packaging.
-TPS,26.89,41.79,40.463,1.12,50.9,landfill,116,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PBS,37.49,308.14,16.924,3.62,106.6,compost,147,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-Cellulose Acetate,54.11,20.6,29.856,2.71,71.9,landfill,181,1,0,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-TPS,16.44,31.54,30.172,1.06,46.6,compost,76,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-TPS,26.57,40.44,37.955,0.72,58.7,compost,48,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PLA,68.98,8.95,10.872,1.97,60.1,landfill,344,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PBAT,13.02,657.28,13.04,1.8,55.9,compost,149,1,0,0,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-Chitosan,50.73,9.77,23.373,3.25,67.0,marine,386,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-NFC,97.91,9.52,5.727,4.11,88.5,landfill,488,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PBS,41.77,342.29,24.109,3.36,94.7,compost,153,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PBS,33.73,202.49,22.566,2.8,101.9,landfill,331,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-Chitosan,42.42,15.09,13.713,3.93,77.2,marine,314,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-TPS,34.8,20.38,26.77,0.8,45.2,landfill,96,1,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PHA,49.6,15.01,12.46,5.84,78.6,compost,86,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-TPS,32.84,42.3,32.34,1.13,49.3,marine,239,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-NFC,95.51,4.87,11.254,4.62,88.3,compost,182,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-Cellulose Acetate,51.51,8.63,31.445,1.95,70.8,landfill,154,0,0,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-PHA,40.71,8.72,8.385,4.51,87.0,landfill,343,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-NFC,99.95,7.59,9.001,5.4,97.6,landfill,573,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PBS,42.96,270.42,19.292,3.44,108.1,compost,143,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PLA,61.99,3.64,18.131,2.7,56.1,compost,158,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Chitosan,22.22,7.83,22.909,3.75,77.2,landfill,187,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-TPS,31.72,29.89,39.816,0.58,47.0,landfill,111,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PLA,63.94,7.79,11.943,2.13,61.6,marine,742,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Cellulose Acetate,63.26,14.48,35.118,3.28,75.2,compost,77,0,0,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-PHA,43.56,11.6,5.902,5.57,77.1,compost,117,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PBAT,19.13,583.36,15.451,1.75,52.5,landfill,285,1,0,1,0,anchor_literature,Most flexible. Often blended with PLA. Good for films and bags.
-TPS,32.3,41.44,41.294,1.1,55.1,compost,66,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PLA,64.24,3.55,15.395,1.86,63.6,marine,737,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,27.21,5.73,9.249,5.03,87.2,compost,136,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PLA,51.64,5.24,15.657,2.44,62.1,compost,164,1,1,0,0,anchor_literature,Industrial compost only. Brittle without plasticiser.
-PLA,57.72,8.53,16.339,2.15,55.2,compost,165,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-NFC,95.21,10.46,5.017,3.92,87.5,marine,670,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PBS,35.55,359.61,16.953,3.59,102.5,compost,115,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-NFC,81.35,8.51,8.566,5.32,86.4,landfill,449,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,58.74,5.93,16.19,1.9,57.9,landfill,333,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Chitosan,46.63,15.37,20.17,3.19,64.1,marine,296,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-TPS,26.28,30.68,36.899,1.09,47.8,compost,49,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PBAT,21.58,657.22,17.194,2.18,57.3,compost,116,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-Chitosan,41.79,16.07,15.352,3.82,73.1,compost,107,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PBAT,18.09,531.6,19.16,2.28,59.6,landfill,336,1,0,1,0,anchor_literature,Most flexible. Often blended with PLA. Good for films and bags.
-TPS,32.98,48.27,39.375,0.86,46.4,landfill,109,0,0,1,0,anchor_literature,Cheapest option. Avoid moist environments without coating.
-PBS,33.02,215.43,28.287,3.92,109.4,marine,421,1,0,0,1,anchor_literature,Good thermal resistance. Flexible. Higher temp than PLA.
-PBAT,24.22,601.6,17.685,1.94,60.3,marine,194,1,0,1,0,anchor_literature,Most flexible. Often blended with PLA. Good for films and bags.
-PLA,58.42,6.0,10.168,2.04,60.4,compost,161,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PBS,41.56,247.58,16.577,3.05,106.8,marine,295,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-NFC,89.24,7.6,8.018,4.39,84.4,compost,227,0,1,1,1,anchor_literature,Best mechanical strength. Longer degradation. Heavy-duty use.
-PHA,34.5,19.66,7.55,5.61,82.0,compost,110,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PBAT,19.53,559.77,17.152,2.31,60.7,landfill,373,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PHA,46.16,23.02,6.794,5.16,83.5,compost,115,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PLA,62.63,8.69,19.628,2.25,62.6,landfill,343,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,31.03,5.04,12.794,5.22,83.9,compost,141,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-Chitosan,46.26,12.61,21.876,4.4,76.9,landfill,153,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PBAT,10.2,682.91,15.777,1.86,61.0,compost,131,1,0,0,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PLA,68.59,9.83,16.82,2.23,58.1,compost,200,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Cellulose Acetate,45.47,19.91,31.647,2.84,74.0,compost,60,0,0,1,0,anchor_literature,Widely available. Good clarity for display packaging.
-TPS,33.36,34.58,31.382,1.0,51.5,compost,52,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-Chitosan,31.43,17.7,14.807,4.35,76.9,landfill,277,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PLA,70.54,9.46,17.381,2.43,57.1,compost,206,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Chitosan,47.65,17.64,18.109,3.8,71.0,marine,203,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-NFC,76.63,5.9,12.315,4.68,89.4,landfill,683,0,1,0,1,anchor_literature,Best mechanical strength. Longer degradation. Heavy-duty use.
-Cellulose Acetate,60.76,12.5,32.999,3.22,69.4,marine,508,0,0,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-NFC,97.81,7.96,5.85,4.96,92.0,compost,279,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-Cellulose Acetate,57.84,14.9,19.169,2.44,59.4,compost,62,1,1,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-TPS,18.51,45.17,38.711,0.84,45.8,compost,44,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PLA,54.67,4.26,10.82,2.55,57.3,compost,210,1,1,0,0,anchor_literature,Industrial compost only. Brittle without plasticiser.
-PLA,50.28,9.21,16.609,2.15,54.5,landfill,291,1,1,0,0,anchor_literature,Industrial compost only. Brittle without plasticiser.
-PLA,53.27,5.24,15.228,2.54,59.8,compost,189,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PLA,50.59,4.81,12.313,2.34,61.3,compost,183,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,48.78,5.86,13.176,5.87,88.7,compost,131,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-TPS,29.3,26.11,43.796,0.62,54.3,compost,77,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-Chitosan,36.51,10.54,24.627,4.26,69.5,compost,103,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-Cellulose Acetate,42.53,23.58,19.657,2.28,75.7,compost,100,1,1,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-PHA,31.95,5.16,12.665,4.89,84.2,compost,137,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PHA,40.42,7.95,8.958,4.71,83.7,compost,151,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-NFC,82.66,3.57,3.483,4.41,99.1,landfill,635,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PBAT,20.14,685.29,17.233,2.26,52.8,marine,286,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PHA,32.57,7.37,6.949,5.44,90.3,compost,131,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PBS,44.14,332.62,22.338,3.18,99.2,marine,316,1,0,0,1,anchor_literature,Good thermal resistance. Flexible. Higher temp than PLA.
-PLA,66.73,9.7,11.244,1.93,65.3,compost,160,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-NFC,91.14,4.23,4.163,4.5,91.4,landfill,697,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-TPS,27.21,34.11,32.547,0.65,47.7,marine,142,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PHA,35.21,8.55,6.692,5.35,76.1,landfill,210,1,1,0,0,anchor_literature,Only material truly marine biodegradable. Premium cost.
-Cellulose Acetate,58.72,13.05,21.987,2.64,72.1,compost,107,1,1,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-PBAT,22.75,686.94,19.484,2.01,55.4,compost,159,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-NFC,90.18,4.83,11.207,4.31,86.2,marine,893,0,1,1,1,anchor_literature,Best mechanical strength. Longer degradation. Heavy-duty use.
-Chitosan,47.02,17.31,21.745,3.77,72.5,marine,324,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PLA,48.0,7.98,10.545,2.52,63.5,marine,554,1,1,0,0,anchor_literature,Industrial compost only. Brittle without plasticiser.
-TPS,18.83,36.66,34.16,0.99,46.1,landfill,150,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PBAT,12.97,611.16,19.354,2.29,56.3,compost,179,1,0,0,0,anchor_literature,Most flexible. Often blended with PLA. Good for films and bags.
-Chitosan,38.1,13.99,26.211,3.94,74.4,compost,100,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-NFC,86.02,9.13,5.621,5.08,93.9,compost,258,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-TPS,23.36,47.16,44.562,0.56,54.0,marine,113,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PLA,59.46,3.33,16.924,2.16,62.6,marine,514,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-TPS,26.6,31.44,41.527,0.7,52.7,compost,55,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-TPS,29.69,36.84,35.114,0.98,53.7,marine,161,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PBS,36.02,223.89,20.593,3.6,91.4,marine,406,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PBAT,22.68,594.6,20.743,1.65,59.5,landfill,378,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PLA,55.72,8.69,11.93,1.91,58.0,marine,591,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-NFC,81.59,8.87,11.426,4.18,96.4,marine,528,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,52.7,7.09,12.442,1.83,61.8,compost,206,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PLA,52.93,7.27,14.748,1.85,60.4,landfill,436,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-NFC,64.69,8.26,5.35,4.65,92.7,compost,222,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-Cellulose Acetate,38.2,16.81,30.647,2.16,62.3,compost,71,0,0,1,0,anchor_literature,Widely available. Good clarity for display packaging.
-TPS,23.01,32.12,30.556,0.72,54.2,compost,76,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-Chitosan,37.23,7.46,20.896,3.7,64.7,compost,115,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-NFC,73.67,7.1,7.404,4.69,87.3,compost,183,0,1,0,1,anchor_literature,Best mechanical strength. Longer degradation. Heavy-duty use.
-PBAT,20.98,573.07,19.945,2.34,57.3,marine,222,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-NFC,89.36,7.6,9.656,4.73,94.3,compost,275,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,64.22,1.7,16.981,1.86,54.8,marine,669,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Cellulose Acetate,44.66,19.17,24.137,2.75,62.5,marine,344,1,0,1,0,anchor_literature,Widely available. Good clarity for display packaging.
-PBAT,20.52,566.81,15.051,1.65,53.3,marine,208,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PLA,56.29,5.77,15.861,1.96,60.0,compost,193,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,32.63,16.28,13.039,4.73,88.0,compost,146,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-NFC,70.58,3.53,6.412,5.21,92.7,compost,284,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-Chitosan,34.86,15.92,21.861,4.2,63.3,compost,89,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PLA,49.1,4.03,13.183,1.92,63.6,landfill,346,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Chitosan,50.55,8.97,24.233,4.03,71.8,compost,112,1,0,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-NFC,97.23,7.08,4.202,4.36,96.3,landfill,590,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,62.58,6.51,19.924,1.81,56.4,marine,463,1,1,0,0,anchor_literature,Industrial compost only. Brittle without plasticiser.
-PHA,43.37,11.58,6.997,5.52,83.2,compost,114,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PLA,50.74,4.45,17.19,2.25,58.7,marine,485,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-TPS,28.11,37.0,29.231,0.76,47.7,compost,50,1,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PBS,31.05,326.56,25.009,3.15,95.9,marine,374,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PBAT,21.19,637.03,19.403,2.04,52.5,compost,144,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PBS,45.15,308.47,17.432,3.53,93.1,landfill,228,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PLA,52.52,2.84,19.682,1.87,57.1,compost,172,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-NFC,92.57,9.52,7.981,4.82,95.5,compost,176,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,70.87,3.02,20.892,2.11,56.2,landfill,362,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PBS,46.19,392.08,27.397,2.81,111.6,landfill,209,1,0,0,1,anchor_literature,Good thermal resistance. Flexible. Higher temp than PLA.
-PBAT,18.01,660.66,18.483,1.76,56.2,landfill,399,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PHA,32.54,24.4,13.713,5.87,88.7,landfill,242,1,1,0,0,anchor_literature,Only material truly marine biodegradable. Premium cost.
-NFC,96.05,8.03,7.672,4.37,89.9,landfill,480,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PHA,41.99,13.45,13.179,5.69,82.5,compost,124,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PHA,51.13,22.69,11.803,4.74,85.8,compost,119,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PHA,47.04,11.43,9.256,6.08,78.2,landfill,327,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PBS,38.13,325.56,19.073,3.38,102.2,marine,379,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PBS,38.19,341.77,20.716,2.85,102.0,compost,101,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PHA,47.99,18.35,13.216,4.63,88.4,marine,72,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PHA,44.02,22.22,9.189,4.79,88.2,compost,95,1,1,0,0,anchor_literature,Only material truly marine biodegradable. Premium cost.
-TPS,23.89,43.26,28.63,0.71,46.0,marine,222,1,0,1,0,anchor_literature,Cheapest option. Avoid moist environments without coating.
-PLA,59.05,3.43,19.257,2.15,58.0,compost,171,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PBAT,23.17,664.14,19.067,2.2,52.5,landfill,379,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-TPS,26.09,42.51,35.584,1.07,45.6,marine,241,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-Chitosan,32.24,10.26,22.441,3.97,77.0,marine,276,1,0,0,0,anchor_literature,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-NFC,89.87,4.82,8.034,5.38,85.3,compost,206,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,62.22,6.73,15.376,2.36,58.3,marine,524,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PBS,41.45,371.59,21.823,3.33,103.0,marine,353,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-TPS,30.69,43.03,40.261,0.92,49.0,landfill,129,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PBAT,22.83,478.0,19.41,2.29,50.7,landfill,380,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PBS,39.33,333.88,24.492,3.1,95.1,marine,448,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PLA,67.14,6.78,13.117,1.83,57.8,compost,207,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PLA,61.96,9.76,14.158,2.3,62.5,compost,196,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,30.59,21.03,6.552,5.56,77.0,compost,148,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PLA,60.6,9.79,14.065,1.98,62.2,compost,200,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Cellulose Acetate,59.4,27.58,31.704,2.91,72.9,landfill,172,0,0,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-NFC,76.75,4.58,10.254,4.15,95.8,marine,642,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PBAT,20.38,504.85,16.844,2.39,51.4,landfill,364,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-NFC,74.1,9.66,10.403,4.33,89.1,compost,258,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-Cellulose Acetate,45.3,20.31,22.467,2.58,72.4,landfill,256,1,0,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-PBAT,22.03,586.17,16.239,1.68,57.6,compost,161,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PBS,41.07,216.27,24.841,3.04,96.0,marine,462,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-NFC,64.76,7.42,8.708,5.53,94.6,marine,754,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,52.99,8.82,9.928,2.13,62.8,landfill,419,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PLA,48.78,10.56,12.085,2.38,60.9,landfill,297,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,40.9,17.88,7.706,4.82,76.6,compost,90,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-Chitosan,33.96,15.6,13.339,3.15,69.0,landfill,245,1,1,0,0,anchor_literature,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PLA,56.4,5.99,20.024,1.87,64.8,compost,184,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PBAT,17.05,584.05,19.097,2.2,51.9,marine,208,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-Chitosan,41.22,10.71,17.232,3.45,67.4,compost,92,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-Cellulose Acetate,63.79,26.01,18.192,2.24,62.9,marine,306,1,1,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-NFC,81.05,7.42,10.929,5.33,92.7,compost,192,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-NFC,79.36,8.01,5.273,4.62,89.1,landfill,443,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-TPS,19.9,44.89,28.404,0.97,48.9,landfill,98,1,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PBS,39.8,359.0,16.087,3.67,95.7,landfill,280,1,0,0,1,anchor_literature,Good thermal resistance. Flexible. Higher temp than PLA.
-Chitosan,26.99,10.19,12.428,3.36,65.4,landfill,270,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PBS,31.35,223.92,22.221,3.02,91.4,marine,331,1,0,0,1,synthetic_augmented,Good thermal resistance. Flexible. Higher temp than PLA.
-PLA,56.81,6.62,13.07,2.12,60.6,compost,156,1,1,0,0,anchor_literature,Industrial compost only. Brittle without plasticiser.
-PLA,52.12,5.03,9.65,2.29,58.7,landfill,410,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-Chitosan,51.93,14.64,17.143,4.05,76.4,landfill,195,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-TPS,30.24,19.18,45.199,0.78,48.5,compost,72,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-Chitosan,36.48,12.72,19.621,4.45,64.6,marine,319,1,1,0,0,synthetic_augmented,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-PHA,35.52,20.33,12.583,5.69,89.4,compost,86,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PHA,45.56,21.66,13.491,5.41,85.7,compost,131,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-TPS,35.16,33.13,30.629,0.61,53.7,compost,48,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-PHA,49.09,11.69,11.605,5.23,80.3,compost,118,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-PBAT,20.03,695.14,20.283,1.98,59.2,landfill,317,1,0,1,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PLA,63.53,5.69,11.78,1.91,56.5,marine,498,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PBAT,14.86,662.95,15.725,1.79,58.1,landfill,308,1,0,0,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-PBAT,13.17,681.54,18.618,2.02,51.0,landfill,408,1,0,0,0,synthetic_augmented,Most flexible. Often blended with PLA. Good for films and bags.
-TPS,27.06,49.5,31.959,0.75,54.2,compost,56,0,0,1,0,synthetic_augmented,Cheapest option. Avoid moist environments without coating.
-Cellulose Acetate,40.36,16.64,21.105,2.71,64.3,compost,116,1,1,1,0,synthetic_augmented,Widely available. Good clarity for display packaging.
-Chitosan,30.35,12.65,22.127,3.32,71.4,compost,70,1,0,0,0,anchor_literature,Natural antimicrobial. Derived from shrimp shells. Pharma niche.
-NFC,86.56,7.8,11.85,3.76,87.2,compost,215,0,1,1,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PLA,63.27,5.11,16.385,2.03,63.0,landfill,320,1,1,0,0,synthetic_augmented,Industrial compost only. Brittle without plasticiser.
-PHA,47.25,21.56,10.464,4.97,85.9,compost,129,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-TPS,28.8,24.39,32.767,1.09,54.0,compost,73,0,0,1,0,anchor_literature,Cheapest option. Avoid moist environments without coating.
-PHA,47.41,6.16,10.179,5.72,88.5,landfill,265,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
-NFC,84.88,6.49,3.828,4.99,89.2,landfill,425,0,1,0,1,synthetic_augmented,Best mechanical strength. Longer degradation. Heavy-duty use.
-PHA,32.43,9.09,11.602,5.31,82.4,compost,114,1,1,0,0,synthetic_augmented,Only material truly marine biodegradable. Premium cost.
+name,tensile,elongation,wvp,biodeg_compost,cost,temp_resist,app_food,app_pharma,app_ecommerce,app_industrial
+Cellulose Acetate,48.94,17.91,24.28,183.0,2.9,72.1,0.76,0.84,0.66,0.66
+TPS,24.3,180.92,27.15,74.0,0.95,49.4,0.74,0.39,0.68,0.89
+PLA,56.24,4.07,11.39,136.0,1.78,53.9,0.88,0.78,0.75,0.62
+PBAT,11.93,398.49,27.13,198.0,3.14,50.1,0.62,0.49,0.75,0.78
+PLA,40.5,9.76,13.9,157.0,1.74,51.4,0.78,0.79,0.69,0.52
+PBS,36.76,140.61,20.96,135.0,3.18,61.3,0.79,0.62,0.74,0.89
+PLA,58.56,5.11,15.93,110.0,2.34,59.6,0.78,0.69,0.77,0.49
+PBS,33.2,318.85,26.4,250.0,3.82,65.7,0.68,0.63,0.74,0.94
+PBAT,20.66,460.48,32.36,124.0,2.79,47.0,0.81,0.42,0.87,0.84
+NFC,66.43,3.55,8.52,142.0,3.97,81.7,0.74,0.76,0.67,0.8
+Cellulose Acetate,56.78,20.27,18.44,384.0,2.74,68.2,0.62,1.0,0.69,0.66
+PLA,43.74,6.78,15.67,87.0,2.23,55.1,0.92,0.8,0.67,0.51
+Chitosan,41.89,10.82,11.97,73.0,4.41,70.9,0.96,0.83,0.44,0.27
+PBS,40.7,107.26,12.91,252.0,3.77,64.3,0.62,0.7,0.82,0.84
+PBAT,25.91,448.48,17.93,101.0,2.36,57.7,0.82,0.35,0.85,0.7
+NFC,56.58,5.47,14.3,187.0,2.06,76.4,0.64,0.81,0.79,0.76
+PBAT,11.39,663.59,34.84,130.0,3.04,64.5,0.71,0.4,0.88,0.64
+PLA,53.23,6.34,10.38,99.0,2.18,50.1,0.89,0.6,0.8,0.46
+Cellulose Acetate,49.57,19.3,11.02,200.0,2.62,60.6,0.7,0.77,0.67,0.59
+PBS,33.68,228.9,24.15,295.0,3.27,62.6,0.74,0.57,0.76,0.86
+Chitosan,34.82,17.0,22.95,102.0,2.94,72.4,0.92,1.0,0.29,0.27
+PBAT,19.3,218.08,21.92,107.0,3.24,54.2,0.57,0.47,0.84,0.66
+Cellulose Acetate,50.08,11.36,12.28,317.0,2.61,68.6,0.73,0.97,0.58,0.52
+PBS,35.35,255.42,15.95,238.0,3.12,65.0,0.61,0.56,0.91,0.85
+NFC,76.84,2.18,18.73,189.0,2.3,75.4,0.86,0.77,0.69,0.79
+PLA,47.96,9.16,20.65,73.0,1.74,59.5,0.87,1.0,0.6,0.47
+PBAT,20.38,317.32,32.03,97.0,2.09,61.0,0.67,0.52,0.8,0.75
+Chitosan,64.48,18.22,14.53,118.0,2.67,71.7,0.92,1.0,0.42,0.42
+Chitosan,63.16,29.95,24.15,120.0,3.02,67.4,0.92,0.85,0.52,0.37
+TPS,22.54,151.35,30.55,90.0,1.5,43.1,0.78,0.34,0.61,0.84
+PBS,32.68,147.67,22.62,247.0,3.81,68.9,0.81,0.7,0.82,0.79
+PHA,20.27,41.63,16.29,104.0,3.96,55.7,0.84,0.92,0.48,0.77
+NFC,71.27,3.37,18.77,206.0,2.08,81.7,0.73,0.59,0.66,0.73
+PHA,29.3,7.29,10.51,172.0,5.09,60.7,0.66,0.86,0.48,0.67
+PLA,44.13,8.2,18.76,168.0,2.17,63.5,0.84,0.79,0.74,0.45
+NFC,74.52,4.78,9.33,120.0,3.93,74.3,0.76,0.72,0.76,0.79
+PBAT,23.24,613.03,23.06,114.0,2.29,54.5,0.57,0.36,0.88,0.56
+NFC,76.13,7.98,8.95,144.0,2.24,64.4,0.83,0.57,0.54,0.97
+TPS,15.46,69.23,37.05,96.0,0.91,48.2,0.69,0.43,0.81,0.8
+NFC,66.66,3.66,16.83,154.0,3.35,74.2,0.55,0.74,0.6,0.75
+Chitosan,66.62,20.65,14.03,91.0,3.03,66.3,0.92,0.94,0.39,0.41
+PBS,40.71,248.94,18.58,141.0,3.28,62.9,0.67,0.6,0.67,0.71
+NFC,64.95,4.53,10.55,97.0,2.19,79.6,0.72,0.68,0.75,0.72
+TPS,16.49,129.26,32.49,101.0,1.41,48.0,0.67,0.37,0.61,0.8
+Chitosan,32.61,15.44,24.85,92.0,3.46,69.9,1.0,0.97,0.36,0.4
+Chitosan,58.99,24.21,10.84,73.0,3.49,61.7,0.84,0.95,0.35,0.3
+PBAT,14.67,696.24,17.33,196.0,3.22,47.2,0.65,0.57,0.95,0.63
+PHA,32.63,32.06,14.7,140.0,5.15,68.8,0.76,1.0,0.55,0.73
+Cellulose Acetate,52.31,28.29,22.08,184.0,2.79,67.7,0.59,0.89,0.74,0.45
+TPS,23.77,182.23,24.13,98.0,0.64,55.5,0.68,0.4,0.55,0.81
+PBAT,14.02,476.9,33.46,96.0,2.03,58.8,0.54,0.43,0.98,0.86
+Chitosan,33.08,20.69,24.06,69.0,3.87,55.6,0.99,0.86,0.41,0.33
+NFC,52.4,2.43,16.02,130.0,2.08,72.4,0.73,0.75,0.65,0.79
+TPS,8.29,179.84,30.5,138.0,0.68,47.5,0.73,0.41,0.52,0.76
+TPS,21.33,118.28,31.01,60.0,1.1,53.2,0.59,0.32,0.66,0.79
+Chitosan,57.9,20.4,13.04,71.0,4.28,72.6,0.79,1.0,0.43,0.38
+Cellulose Acetate,48.06,9.9,17.89,381.0,2.4,61.4,0.79,0.79,0.67,0.63
+Chitosan,42.75,7.76,18.33,113.0,3.86,65.1,1.0,1.0,0.27,0.3
+PHA,40.09,24.08,17.31,269.0,3.78,78.6,0.64,0.9,0.67,0.69
+PLA,48.68,4.6,19.25,121.0,1.59,61.7,0.9,0.81,0.6,0.34
+TPS,7.49,82.94,34.35,112.0,0.72,51.3,0.6,0.36,0.45,0.7
+PBS,26.77,361.82,19.2,230.0,3.71,70.5,0.62,0.57,0.78,0.83
+PBS,36.44,283.07,27.41,218.0,2.86,70.9,0.62,0.56,0.71,0.81
+PLA,35.62,7.3,20.36,165.0,2.41,59.9,0.92,0.79,0.54,0.39
+NFC,71.42,7.85,14.72,118.0,2.9,77.3,0.85,0.78,0.6,0.7
+PLA,36.39,4.25,11.29,173.0,2.09,59.1,0.91,0.94,0.66,0.48
+PBAT,23.02,621.02,32.56,138.0,2.94,61.9,0.6,0.54,0.99,0.67
+TPS,19.62,113.28,22.7,115.0,0.95,41.3,0.76,0.43,0.5,0.89
+TPS,7.8,36.46,24.53,149.0,1.08,43.1,0.61,0.42,0.55,0.69
+PLA,39.68,2.98,18.75,95.0,1.54,55.1,0.91,0.68,0.72,0.63
+PHA,40.66,7.75,12.58,124.0,4.93,69.0,0.72,0.99,0.48,0.6
+Chitosan,42.61,15.53,11.94,96.0,3.68,58.2,0.78,0.93,0.25,0.46
+NFC,60.11,6.35,11.48,194.0,3.41,61.2,0.83,0.57,0.59,0.93
+PBS,37.72,318.38,20.52,214.0,3.64,71.0,0.72,0.63,0.74,0.72
+TPS,21.61,54.12,22.29,124.0,1.24,40.7,0.66,0.42,0.73,0.75
+NFC,69.76,7.4,15.19,122.0,3.94,81.8,0.83,0.62,0.63,0.75
+PBS,27.37,231.06,17.56,275.0,2.81,73.3,0.73,0.53,0.84,0.88
+NFC,76.15,7.2,11.03,191.0,2.28,62.7,0.7,0.71,0.54,0.93
+PLA,40.12,3.13,17.64,122.0,1.52,51.5,0.84,0.8,0.64,0.45
+PLA,59.97,6.16,13.97,82.0,1.64,58.3,0.83,0.83,0.65,0.5
+PHA,35.72,47.68,9.87,98.0,4.03,79.9,0.88,0.86,0.68,0.66
+PLA,52.77,4.85,10.31,101.0,1.54,63.5,0.83,0.76,0.58,0.45
+PHA,40.17,38.36,6.09,184.0,4.73,58.2,0.81,0.88,0.59,0.51
+Cellulose Acetate,48.02,12.34,11.19,223.0,2.64,79.3,0.71,0.8,0.62,0.58
+Chitosan,51.58,23.44,24.03,95.0,4.15,71.4,0.86,0.98,0.36,0.42
+PBAT,16.49,511.79,31.12,146.0,2.64,54.8,0.66,0.38,1.0,0.67
+PHA,38.77,19.49,5.73,261.0,5.18,68.0,0.7,1.0,0.5,0.6
+NFC,52.45,4.08,9.46,94.0,2.91,65.4,0.88,0.56,0.65,0.79
+PBS,27.95,382.2,15.99,222.0,3.32,68.1,0.81,0.64,0.7,0.89
+TPS,20.91,160.86,26.22,136.0,1.13,43.6,0.75,0.26,0.49,0.73
+PHA,38.77,34.61,9.89,264.0,5.11,66.3,0.92,0.89,0.67,0.59
+Chitosan,66.98,5.61,8.72,71.0,4.22,68.2,0.95,0.77,0.45,0.35
+NFC,55.46,4.92,19.57,115.0,2.4,84.4,0.69,0.62,0.59,0.77
+TPS,8.27,111.36,36.35,143.0,1.16,58.9,0.68,0.46,0.49,0.8
+NFC,54.79,2.24,13.21,147.0,3.33,76.3,0.58,0.61,0.6,0.93
+PLA,40.99,4.17,16.27,87.0,1.82,51.3,0.76,0.73,0.87,0.55
+Cellulose Acetate,43.04,13.28,12.63,286.0,2.98,72.7,0.78,0.84,0.67,0.64
+PBAT,25.12,500.3,18.5,106.0,2.8,45.8,0.76,0.5,0.95,0.76
+PBAT,29.88,263.86,16.62,160.0,2.67,59.7,0.54,0.61,0.91,0.59
+PLA,46.24,8.47,19.27,90.0,2.46,52.6,1.0,0.82,0.71,0.5
+PLA,56.96,2.78,10.07,151.0,2.0,55.8,0.75,0.65,0.64,0.42
+TPS,9.03,127.81,23.27,71.0,0.51,57.2,0.75,0.29,0.53,0.74
+PHA,39.41,26.24,16.78,203.0,4.97,71.8,0.8,0.85,0.44,0.58
+Chitosan,48.97,26.87,15.27,63.0,3.6,69.2,0.92,0.87,0.51,0.47
+Chitosan,43.59,29.6,18.43,73.0,4.2,57.6,0.91,0.89,0.47,0.4
+NFC,79.28,4.63,8.29,160.0,2.62,85.0,0.88,0.77,0.55,0.85
+PBAT,29.15,380.07,31.45,141.0,2.02,64.1,0.71,0.4,0.78,0.71
+TPS,11.03,166.04,30.17,143.0,1.4,53.4,0.84,0.44,0.59,0.77
+TPS,12.85,16.37,29.11,132.0,1.0,54.3,0.64,0.42,0.53,0.82
+PBAT,24.61,554.37,28.9,162.0,2.62,52.9,0.6,0.43,0.9,0.8
+PBAT,27.6,469.98,22.61,196.0,2.46,54.1,0.69,0.49,0.87,0.76
+Chitosan,68.84,26.75,8.3,107.0,4.12,72.0,1.0,0.99,0.44,0.35
+PHA,41.94,29.95,9.82,250.0,4.88,68.9,0.66,0.8,0.62,0.71
+PBS,33.8,189.62,26.5,156.0,3.48,57.1,0.7,0.67,0.67,0.73
+PHA,42.63,36.19,7.91,265.0,3.6,73.9,0.76,0.84,0.5,0.45
+PLA,43.76,3.57,19.13,163.0,2.13,63.5,0.83,0.8,0.84,0.4
+Cellulose Acetate,42.91,11.92,24.05,201.0,2.82,60.5,0.72,0.96,0.9,0.64
+PBS,31.56,177.79,16.35,204.0,2.59,71.4,0.69,0.58,0.79,0.76
+PLA,63.47,2.6,16.1,104.0,1.73,50.1,0.73,0.71,0.76,0.53
+PLA,64.1,4.49,17.48,156.0,1.74,62.3,1.0,0.84,0.71,0.59
+Cellulose Acetate,44.63,25.06,22.73,451.0,2.25,69.7,0.69,0.85,0.7,0.55
+PBS,40.77,181.92,16.19,166.0,3.19,65.8,0.87,0.52,0.76,0.86
+PLA,36.74,5.96,19.26,79.0,2.11,51.7,0.94,0.76,0.7,0.39
+PLA,50.43,8.63,15.13,74.0,1.69,52.4,0.89,0.71,0.78,0.52
+NFC,73.69,7.24,9.61,103.0,3.35,70.2,0.93,0.78,0.72,0.78
+Cellulose Acetate,37.12,10.48,26.48,364.0,2.95,79.8,0.8,0.82,0.63,0.6
+Cellulose Acetate,45.37,5.92,29.1,442.0,3.0,69.1,0.79,0.77,0.74,0.53
+PBAT,16.66,244.56,30.8,138.0,2.2,48.0,0.62,0.37,0.9,0.72
+PLA,39.68,5.52,18.48,69.0,1.78,52.1,0.77,0.78,0.64,0.4
+NFC,60.18,3.2,16.26,110.0,2.63,83.6,0.8,0.81,0.52,0.85
+PLA,36.95,8.42,13.77,144.0,2.01,60.0,0.78,0.62,0.74,0.57
+PBAT,21.25,331.56,27.82,176.0,3.15,62.8,0.74,0.52,0.83,0.65
+PHA,22.28,6.82,17.52,268.0,4.97,70.5,0.74,0.79,0.61,0.59
+NFC,63.57,7.21,19.6,164.0,2.01,60.8,0.74,0.71,0.66,0.88
+Cellulose Acetate,56.37,16.81,20.15,216.0,1.97,77.8,0.79,0.6,0.6,0.55
+PBAT,16.95,457.84,25.05,103.0,2.32,63.0,0.69,0.54,0.8,0.66
+TPS,8.62,128.61,33.0,126.0,0.68,49.1,0.67,0.49,0.6,0.71
+PBS,26.17,200.35,27.31,195.0,2.75,55.5,0.67,0.43,0.8,0.86
+PHA,43.75,49.37,17.61,186.0,5.2,60.3,0.72,0.81,0.47,0.63
+PHA,30.32,40.11,12.26,215.0,4.21,70.2,0.69,0.96,0.53,0.65
+PBAT,11.35,399.66,19.17,93.0,2.76,64.2,0.75,0.45,0.81,0.69
+PHA,24.44,18.45,14.79,190.0,4.9,61.2,0.86,0.92,0.48,0.7
+NFC,74.44,6.08,7.84,152.0,3.01,77.1,0.81,0.75,0.69,0.83
+PLA,45.99,2.36,16.74,61.0,2.04,63.3,1.0,0.72,0.73,0.67
+PBAT,19.01,423.6,30.3,116.0,2.21,61.8,0.63,0.51,0.89,0.75
+PBAT,23.8,668.48,32.24,199.0,2.72,51.3,0.59,0.47,0.9,0.86
+TPS,18.3,38.82,28.32,113.0,0.65,52.9,0.77,0.4,0.52,0.78
+PHA,27.05,16.78,17.82,103.0,5.05,76.2,0.78,0.84,0.56,0.6
+PBS,33.42,124.18,14.23,221.0,3.0,67.7,0.73,0.57,0.9,0.67
+PHA,28.52,5.71,6.45,195.0,3.58,70.5,0.83,0.88,0.62,0.7
+Chitosan,31.36,27.15,12.88,74.0,2.76,60.3,0.9,0.91,0.49,0.41
+PBS,44.97,237.46,12.54,161.0,2.8,60.7,0.79,0.7,0.78,0.8
+PHA,44.76,40.2,15.1,203.0,4.54,78.9,0.93,0.95,0.47,0.52
+NFC,71.58,5.55,7.83,202.0,2.89,78.5,0.93,0.62,0.67,0.7
+Cellulose Acetate,54.88,14.05,16.9,291.0,1.86,62.9,0.88,0.73,0.6,0.49
+PLA,52.96,7.47,19.79,87.0,1.8,64.1,0.9,0.76,0.75,0.48
+Chitosan,31.48,13.77,21.37,70.0,3.95,70.1,0.95,1.0,0.35,0.19
+PHA,22.58,9.72,6.53,172.0,4.51,68.0,0.83,0.95,0.5,0.58
+NFC,51.81,4.23,18.19,178.0,3.03,76.5,0.68,0.69,0.65,1.0
+Cellulose Acetate,47.15,6.14,27.48,306.0,2.58,66.9,0.73,0.78,0.76,0.67
+PBS,31.68,107.86,13.1,167.0,3.92,56.3,0.67,0.55,0.71,0.77
+Cellulose Acetate,47.75,5.14,22.16,371.0,2.42,67.3,0.89,0.89,0.63,0.63
+PHA,41.46,23.75,5.15,98.0,4.14,57.8,0.63,0.78,0.44,0.64
+PBAT,11.2,351.56,34.51,97.0,3.1,60.7,0.69,0.52,0.75,0.9
+TPS,21.29,159.83,27.22,107.0,1.46,45.4,0.6,0.39,0.68,0.64
+PLA,63.97,9.9,20.89,177.0,2.15,52.4,0.81,0.84,0.63,0.44
+PLA,60.99,2.28,10.89,172.0,2.0,63.9,0.78,0.75,0.65,0.46
+Chitosan,57.85,26.84,15.95,109.0,2.65,71.5,0.82,0.83,0.35,0.49
+TPS,19.95,31.02,32.54,91.0,0.71,40.4,0.53,0.42,0.69,0.77
+TPS,12.18,57.21,22.76,65.0,0.59,40.5,0.66,0.36,0.64,0.79
+Cellulose Acetate,57.29,6.77,22.34,295.0,2.48,63.3,0.72,0.82,0.75,0.63
+Cellulose Acetate,51.08,5.19,16.19,454.0,2.92,64.4,0.93,0.81,0.64,0.69
+TPS,14.25,75.0,36.78,108.0,0.71,44.6,0.6,0.48,0.8,0.78
+PLA,53.03,9.27,14.3,157.0,1.55,63.2,0.93,0.66,0.87,0.51
+PLA,41.37,6.37,10.76,167.0,1.99,57.9,0.79,0.64,0.77,0.42
+PHA,29.73,6.42,8.71,195.0,4.21,58.4,0.72,0.77,0.53,0.69
+PBS,41.8,329.65,12.35,132.0,3.82,58.2,0.71,0.51,0.58,0.79
+NFC,71.95,4.55,12.89,110.0,3.74,76.9,0.63,0.68,0.69,0.69
+PLA,50.74,9.52,17.65,98.0,2.26,63.5,0.88,0.79,0.77,0.51
+PBAT,13.51,243.82,17.65,96.0,2.62,60.7,0.73,0.44,0.8,0.82
+TPS,19.82,188.57,31.54,143.0,0.92,48.8,0.74,0.41,0.54,0.83
+Cellulose Acetate,48.21,10.17,28.15,358.0,2.23,73.5,0.65,0.82,0.69,0.7
+NFC,57.41,7.93,12.23,170.0,2.98,69.8,0.67,0.62,0.59,0.74
+Cellulose Acetate,41.54,13.47,10.03,216.0,2.4,62.8,0.71,0.77,0.41,0.54
+Cellulose Acetate,39.51,29.29,29.86,204.0,2.71,72.9,0.84,0.7,0.73,0.66
+PHA,27.98,6.99,5.16,216.0,4.88,72.6,0.79,0.85,0.59,0.7
+PHA,42.56,38.79,13.44,202.0,4.15,76.3,0.72,0.92,0.48,0.62
+Chitosan,39.2,15.05,15.1,105.0,2.66,72.6,0.86,0.94,0.4,0.3
+PHA,30.72,44.72,11.09,141.0,4.88,71.8,0.79,1.0,0.6,0.55
+Cellulose Acetate,32.82,20.85,11.74,214.0,2.21,67.5,0.74,0.71,0.51,0.54
+PBAT,23.3,659.7,22.97,123.0,2.02,54.2,0.69,0.46,0.84,0.63
+PBS,37.85,140.04,26.5,273.0,2.75,66.6,0.75,0.68,0.8,0.86
+PBS,39.71,340.79,19.8,147.0,3.68,65.5,0.78,0.57,0.84,0.77
+Cellulose Acetate,58.52,17.82,15.15,340.0,2.32,70.1,0.74,0.83,0.65,0.54
+PBS,32.24,297.09,12.84,207.0,3.66,73.1,0.69,0.58,0.77,0.82
+PBAT,20.72,352.76,24.74,166.0,2.39,53.8,0.77,0.58,0.88,0.8
+PHA,42.39,35.95,9.87,154.0,4.3,65.1,0.88,0.82,0.55,0.56
+PHA,43.27,28.83,11.4,252.0,3.54,64.0,0.8,0.72,0.7,0.52
+TPS,12.54,176.59,35.7,96.0,1.25,44.4,0.75,0.26,0.61,0.62
+PLA,39.18,2.71,18.56,158.0,2.13,60.9,0.97,0.83,0.65,0.63
+PHA,28.0,6.95,17.51,173.0,4.93,76.9,0.79,0.89,0.57,0.72
+PBAT,21.16,591.01,18.47,158.0,2.55,52.5,0.75,0.43,0.95,0.58
+Cellulose Acetate,33.13,7.7,26.42,397.0,3.08,73.8,0.61,0.82,0.7,0.59
+PBS,29.41,352.58,24.43,183.0,3.19,74.3,0.73,0.53,0.79,0.95
+PBS,43.66,244.89,13.0,165.0,2.89,70.9,0.91,0.72,0.73,0.78
+NFC,69.31,6.36,8.53,175.0,3.9,83.3,0.75,0.69,0.62,0.98
+PHA,38.38,32.7,15.57,185.0,4.66,74.2,0.71,1.0,0.55,0.52
+PBAT,23.39,577.64,21.09,102.0,3.33,51.5,0.66,0.29,0.71,0.77
+Cellulose Acetate,43.3,12.02,18.22,289.0,2.19,66.2,0.66,0.68,0.7,0.66
+PLA,63.52,4.44,12.38,109.0,1.75,60.4,0.89,0.77,0.61,0.24
+PHA,38.86,8.5,6.54,250.0,3.76,74.3,0.85,0.88,0.51,0.65
+PBAT,26.01,276.21,33.61,105.0,3.5,54.8,0.77,0.47,0.9,0.73
+NFC,65.79,6.46,17.96,110.0,3.28,77.2,0.66,0.64,0.66,0.76
+PBAT,20.8,663.5,31.35,150.0,2.92,56.0,0.59,0.49,0.85,0.67
+Chitosan,42.76,24.97,11.71,116.0,3.25,68.6,0.89,0.9,0.39,0.35
+Chitosan,67.77,5.53,24.79,81.0,3.81,72.3,0.88,0.91,0.45,0.26
+Chitosan,61.63,10.97,19.04,65.0,3.2,71.6,0.93,0.85,0.21,0.35
+TPS,13.78,154.87,20.33,90.0,0.57,40.5,0.58,0.43,0.55,0.74
+PBS,28.69,325.41,26.99,202.0,3.98,72.1,0.81,0.62,0.78,0.73
+TPS,21.84,73.63,29.77,70.0,0.86,51.2,0.79,0.4,0.54,0.62
+Cellulose Acetate,53.22,17.05,15.49,463.0,2.77,66.8,0.74,0.76,0.65,0.55
+Cellulose Acetate,45.52,8.5,19.87,405.0,2.28,63.1,0.81,0.89,0.48,0.68
+NFC,74.05,5.9,14.84,99.0,3.87,81.0,0.65,0.9,0.68,0.82
+Cellulose Acetate,45.19,14.93,23.73,307.0,2.76,60.8,0.81,0.8,0.73,0.62
+PLA,53.36,9.37,11.44,111.0,1.87,55.2,0.85,0.84,0.66,0.55
+PBS,36.96,155.83,13.05,141.0,2.58,59.1,0.69,0.73,0.8,0.78
+TPS,6.33,32.21,32.96,144.0,1.0,50.5,0.76,0.41,0.64,0.8
+Chitosan,53.85,24.18,9.52,84.0,3.49,58.2,0.91,1.0,0.54,0.33
+PLA,40.45,3.48,13.73,125.0,2.49,53.6,0.78,0.67,0.64,0.54
+TPS,15.05,170.83,36.6,91.0,0.69,42.1,0.84,0.48,0.54,0.65
+PBS,39.15,349.51,16.51,297.0,3.5,73.2,0.73,0.6,0.64,0.78
+Chitosan,63.78,28.48,19.55,113.0,3.32,68.9,1.0,0.97,0.46,0.33

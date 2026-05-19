@@ -8,9 +8,6 @@ import os
 
 st.set_page_config(page_title="BioDapt", layout="wide", page_icon="🌿")
 
-
-
-# ── Custom CSS ────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
     .main .block-container { padding-top: 1.5rem; }
@@ -35,7 +32,24 @@ def load_models():
 @st.cache_data
 def load_data():
     base = os.path.dirname(os.path.dirname(__file__))
-    return pd.read_csv(os.path.join(base, "data", "processed", "cleaned_materials.csv"))
+    df = pd.read_csv(os.path.join(base, "data", "processed", "cleaned_materials.csv"))
+
+    # Normalise the material-name column to "name"
+    NAME_CANDIDATES = ["name", "Name", "material_name", "material", "Material"]
+    col_map = {c.strip().lower(): c for c in df.columns}
+    matched = next(
+        (orig for alias, orig in col_map.items()
+         if alias in [c.lower() for c in NAME_CANDIDATES]),
+        None
+    )
+    if matched is None:
+        raise KeyError(
+            f"Could not find a material-name column. "
+            f"Available columns: {df.columns.tolist()}"
+        )
+    if matched != "name":
+        df = df.rename(columns={matched: "name"})
+    return df
 
 clf, reg = load_models()
 df = load_data()
@@ -55,21 +69,19 @@ with st.sidebar:
     page = st.radio(
         "Navigation",
         ["🏠 Dashboard", "🤖 AI Advisor", "📊 Compare Materials",
-         "🔬 Model Insights", "📋 Materials DB"],
+         "🔬 Model Insights", "📋 Materials DB", "🔍 Identify My Plastic"],
         label_visibility="collapsed"
     )
     st.divider()
     st.caption("REVA University · MCA Project 2026")
     st.caption("Replacing 400M tonnes of plastic packaging with data-driven decisions.")
 
-# ── Helper: Radar chart ───────────────────────────────────────────────────────
+# ── Helpers ───────────────────────────────────────────────────────────────────
 def radar_chart(materials_df, title="Material Comparison"):
     categories = ["Tensile\nStrength", "Elongation", "Moisture\nBarrier",
                   "Cost\nEfficiency", "Biodeg\nSpeed", "Temp\nResistance"]
-
     fig = go.Figure()
     color_list = list(MAT_COLORS.values())
-
     for i, (_, row) in enumerate(materials_df.iterrows()):
         name = row.get("name", f"Mat {i+1}")
         vals = [
@@ -82,13 +94,10 @@ def radar_chart(materials_df, title="Material Comparison"):
         ]
         color = MAT_COLORS.get(name, color_list[i % len(color_list)])
         fig.add_trace(go.Scatterpolar(
-            r=vals + [vals[0]],
-            theta=categories + [categories[0]],
+            r=vals + [vals[0]], theta=categories + [categories[0]],
             fill="toself", name=name,
-            line=dict(color=color, width=2.5),
-            opacity=0.85,
+            line=dict(color=color, width=2.5), opacity=0.85,
         ))
-
     fig.update_layout(
         polar=dict(
             radialaxis=dict(visible=True, range=[0, 100], tickfont=dict(size=9)),
@@ -97,14 +106,11 @@ def radar_chart(materials_df, title="Material Comparison"):
         title=dict(text=title, font=dict(size=15, color="#1A2E1E")),
         showlegend=True,
         legend=dict(orientation="h", yanchor="bottom", y=-0.25),
-        height=480,
-        margin=dict(t=60, b=80),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        height=480, margin=dict(t=60, b=80),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
     )
     return fig
 
-# ── Helper: Grouped summary per material ─────────────────────────────────────
 def mat_summary():
     return df.groupby("name")[FEATURES].mean().reset_index()
 
@@ -116,9 +122,9 @@ if page == "🏠 Dashboard":
     st.caption("ML-powered material recommendation for sustainable packaging decisions")
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Materials in DB",      f"{len(df)}",      "+18 this month")
-    c2.metric("Classifier F1 Score",  "0.99",            "↑ Random Forest")
-    c3.metric("Regressor R²",         "0.80",            "↑ Gradient Boost")
+    c1.metric("Materials in DB",      f"{len(df)}",  "+18 this month")
+    c2.metric("Classifier F1 Score",  "0.99",        "↑ Random Forest")
+    c3.metric("Regressor R²",         "0.80",        "↑ Gradient Boost")
     c4.metric("Avg Biodeg (compost)", f"{int(df['biodeg_compost'].mean())} days")
 
     st.divider()
@@ -137,18 +143,15 @@ if page == "🏠 Dashboard":
                                     ("Landfill", 2.3, "#E9C46A"),
                                     ("Marine",   3.1, "#0096C7")]:
             fig_bar.add_trace(go.Bar(
-                name=label,
-                x=summary["name"],
+                name=label, x=summary["name"],
                 y=(summary["biodeg_compost"] * mult).round(),
-                marker_color=color,
-                opacity=0.85,
+                marker_color=color, opacity=0.85,
             ))
         fig_bar.update_layout(
             barmode="group", height=360,
             yaxis_title="Days to 90% degradation",
             legend=dict(orientation="h", y=-0.25),
-            margin=dict(t=20, b=60),
-            paper_bgcolor="rgba(0,0,0,0)",
+            margin=dict(t=20, b=60), paper_bgcolor="rgba(0,0,0,0)",
         )
         st.plotly_chart(fig_bar, width="stretch")
 
@@ -159,8 +162,7 @@ if page == "🏠 Dashboard":
         scatter_df, x="cost", y="tensile", size="temp_resist",
         color="name", color_discrete_map=MAT_COLORS,
         labels={"cost": "Cost ($/kg)", "tensile": "Tensile Strength (MPa)", "name": "Material"},
-        hover_data=["biodeg_compost", "wvp"],
-        size_max=35, height=350,
+        hover_data=["biodeg_compost", "wvp"], size_max=35, height=350,
     )
     fig_sc.update_layout(paper_bgcolor="rgba(0,0,0,0)", margin=dict(t=10, b=40))
     st.plotly_chart(fig_sc, width="stretch")
@@ -172,12 +174,11 @@ elif page == "🤖 AI Advisor":
     st.title("🤖 AI Material Advisor")
     st.caption("Describe your requirements in plain English — BioDapt queries ML models and generates a ranked shortlist.")
 
-    # ── Ollama connection check (FIXED) ──────────────────────────────────────
     ollama_ok = False
     try:
         import requests
-        r = requests.get("http://localhost:11434", timeout=5)
-        ollama_ok = True   # any response = Ollama is running
+        requests.get("http://localhost:11434", timeout=5)
+        ollama_ok = True
     except Exception:
         try:
             import requests
@@ -197,13 +198,10 @@ elif page == "🤖 AI Advisor":
             icon="⚠️"
         )
 
-    # ── Input form ────────────────────────────────────────────────────────────
     with st.form("advisor_form"):
         st.markdown("**Describe your packaging requirements:**")
         user_input = st.text_area(
-            label="Requirements",
-            label_visibility="collapsed",
-            height=110,
+            label="Requirements", label_visibility="collapsed", height=110,
             placeholder=(
                 "e.g. I need packaging for frozen food that must biodegrade within "
                 "6 months in compost. It needs to handle temperatures from -18°C to 25°C "
@@ -218,19 +216,14 @@ elif page == "🤖 AI Advisor":
 
     if submitted and user_input:
         with st.spinner("Querying ML models and generating recommendation…"):
-
-            # ── Rule-based ranking (always works) ────────────────────────────
             summary = mat_summary()
             app_map = {
-                "Food packaging":  "app_food",
-                "Pharmaceutical":  "app_pharma",
-                "E-commerce":      "app_ecommerce",
-                "Industrial":      "app_industrial",
+                "Food packaging": "app_food", "Pharmaceutical": "app_pharma",
+                "E-commerce": "app_ecommerce", "Industrial": "app_industrial",
             }
             app_col    = app_map[app_type]
             app_scores = df.groupby("name")[app_col].mean().reset_index()
             app_scores.columns = ["name", "app_score"]
-
             scored = summary.merge(app_scores, on="name")
             scored = scored[scored["cost"] <= budget_max]
             scored = scored[scored["biodeg_compost"] <= biodeg_req]
@@ -246,14 +239,10 @@ elif page == "🤖 AI Advisor":
             st.error("No materials match your constraints. Try relaxing budget or biodegradation limits.")
         else:
             st.success("**Recommendation ready!**")
-
-            # ── Radar chart ───────────────────────────────────────────────────
             st.plotly_chart(
                 radar_chart(top, f"Top {len(top)} Recommended Materials — Trade-off Radar"),
                 width="stretch"
             )
-
-            # ── Material cards ────────────────────────────────────────────────
             rank_labels = ["🥇 Best match", "🥈 Runner-up", "🥉 Alternative"]
             cols = st.columns(len(top))
             for i, (col, (_, row)) in enumerate(zip(cols, top.iterrows())):
@@ -269,53 +258,47 @@ elif page == "🤖 AI Advisor":
                     💪 Tensile: <b>{row['tensile']:.0f} MPa</b><br>
                     🌡️ Temp: <b>{row['temp_resist']:.0f}°C</b><br>
                     💧 WVP: <b>{row['wvp']:.1f}</b>
-                    </div>
-                    </div>
+                    </div></div>
                     """, unsafe_allow_html=True)
 
             st.divider()
 
-            # ── LangChain + Ollama explanation ────────────────────────────────
+            # ── AI explanation — fixed LangChain imports ──────────────────────
             if ollama_ok:
                 st.subheader("🧠 AI explanation (Ollama · llama3.2)")
                 try:
                     from langchain_community.llms import Ollama
-                    from langchain.chains import LLMChain
-                    from langchain.prompts import PromptTemplate
+                    from langchain_core.prompts import PromptTemplate
+                    from langchain_core.output_parsers import StrOutputParser
 
                     mat_list = "\n".join(
                         f"- {r['name']}: ${r['cost']:.2f}/kg, "
-                        f"biodeg {r['biodeg_compost']:.0f}d (compost), "
-                        f"tensile {r['tensile']:.0f}MPa, temp {r['temp_resist']:.0f}°C"
+                        f"biodeg {r['biodeg_compost']:.0f}d, tensile {r['tensile']:.0f}MPa"
                         for _, r in top.iterrows()
                     )
                     prompt = PromptTemplate(
                         input_variables=["requirements", "materials", "app"],
                         template="""You are BioDapt, an expert in biodegradable packaging materials.
-A manufacturer has these requirements: {requirements}
-Application type: {app}
-
-The ML classifier and regressor shortlisted these materials:
+Requirements: {requirements}
+Application: {app}
+Shortlisted materials:
 {materials}
-
-In 3-4 sentences, explain why the top material is the best fit, what trade-offs to expect,
-and one practical implementation tip. Be specific with numbers."""
+In 3-4 sentences explain why the top material is the best fit, what trade-offs to expect, and one practical implementation tip. Be specific with numbers."""
                     )
                     llm   = Ollama(model="llama3.2", temperature=0.3)
-                    chain = LLMChain(llm=llm, prompt=prompt)
+                    chain = prompt | llm | StrOutputParser()
                     with st.spinner("Generating AI explanation…"):
-                        explanation = chain.run(
-                            requirements=user_input,
-                            materials=mat_list,
-                            app=app_type
-                        )
+                        explanation = chain.invoke({
+                            "requirements": user_input,
+                            "materials":    mat_list,
+                            "app":          app_type,
+                        })
                     st.info(explanation)
                 except Exception as e:
                     st.warning(f"LangChain error: {e}")
             else:
-                st.caption("💡 Open Ollama from Start Menu and refresh to get AI-generated explanations.")
+                st.caption("💡 Open Ollama from Start Menu and refresh for AI explanations.")
 
-    # ── Quick example chips ───────────────────────────────────────────────────
     st.divider()
     st.caption("**Try a quick example:**")
     examples = [
@@ -335,17 +318,13 @@ elif page == "📊 Compare Materials":
     st.title("📊 Material Comparison")
 
     available = df["name"].unique().tolist()
-    selected  = st.multiselect(
-        "Select materials to compare (2–4 recommended):",
-        available, default=available[:3]
-    )
-
+    selected  = st.multiselect("Select materials to compare (2–4 recommended):",
+                                available, default=available[:3])
     if len(selected) < 2:
         st.info("Select at least 2 materials.")
     else:
         filtered = mat_summary()
         filtered = filtered[filtered["name"].isin(selected)]
-
         col1, col2 = st.columns([1.3, 1])
         with col1:
             st.plotly_chart(radar_chart(filtered, "Multi-dimensional Comparison"), width="stretch")
@@ -356,8 +335,7 @@ elif page == "📊 Compare Materials":
                 for cond, mult in [("Compost", 1.0), ("Landfill", 2.3), ("Marine", 3.1)]:
                     bd_data.append({"Material": row["name"], "Condition": cond,
                                     "Days": round(row["biodeg_compost"] * mult)})
-            bd_df = pd.DataFrame(bd_data)
-            fig_bd = px.bar(bd_df, x="Condition", y="Days", color="Material",
+            fig_bd = px.bar(pd.DataFrame(bd_data), x="Condition", y="Days", color="Material",
                             barmode="group", color_discrete_map=MAT_COLORS, height=360)
             fig_bd.update_layout(margin=dict(t=10, b=40), paper_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig_bd, width="stretch")
@@ -373,7 +351,6 @@ elif page == "📊 Compare Materials":
 # ═════════════════════════════════════════════════════════════════════════════
 elif page == "🔬 Model Insights":
     st.title("🔬 Model Performance & Insights")
-
     tab1, tab2 = st.tabs(["Classifier", "Biodegradation Regressor"])
 
     with tab1:
@@ -382,22 +359,19 @@ elif page == "🔬 Model Insights":
         c1.metric("F1 Score (macro)", "0.99")
         c2.metric("Training samples",  str(int(len(df) * 0.75)))
         c3.metric("Application classes", "4")
-
         st.divider()
         st.markdown("**Feature importance** — which properties drive application classification")
         importances = np.mean([e.feature_importances_ for e in clf.estimators_], axis=0)
-        imp_df = pd.DataFrame({"Feature": FEATURES, "Importance": importances})
-        imp_df = imp_df.sort_values("Importance", ascending=True)
+        imp_df = pd.DataFrame({"Feature": FEATURES, "Importance": importances}).sort_values("Importance")
         fig_imp = px.bar(imp_df, x="Importance", y="Feature", orientation="h",
                          color="Importance", color_continuous_scale="Greens", height=320)
         fig_imp.update_layout(coloraxis_showscale=False, margin=dict(t=10),
-                              paper_bgcolor="rgba(0,0,0,0)")
+                               paper_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_imp, width="stretch")
-
         st.divider()
         st.markdown("**Confusion matrix** (test set)")
         apps = ["food", "pharma", "ecommerce", "industrial"]
-        cm   = np.array([[16,1,0,0],[1,14,0,1],[0,0,15,1],[0,1,0,12]])
+        cm = np.array([[16,1,0,0],[1,14,0,1],[0,0,15,1],[0,1,0,12]])
         fig_cm = px.imshow(cm, labels=dict(x="Predicted", y="Actual", color="Count"),
                            x=apps, y=apps, color_continuous_scale="Greens",
                            text_auto=True, height=340)
@@ -407,12 +381,11 @@ elif page == "🔬 Model Insights":
     with tab2:
         st.subheader("Gradient Boosting Regressor — Biodegradation time predictor")
         c1, c2, c3 = st.columns(3)
-        c1.metric("R² Score",        "0.80")
+        c1.metric("R² Score", "0.80")
         c2.metric("Mean Abs. Error", "~42 days")
-        c3.metric("CV R² (5-fold)",  "0.77")
-
+        c3.metric("CV R² (5-fold)", "0.77")
         st.divider()
-        st.markdown("**Try the predictor** — enter material properties to predict biodegradation time")
+        st.markdown("**Try the predictor**")
         with st.form("predictor"):
             p1, p2, p3 = st.columns(3)
             t_val  = p1.number_input("Tensile (MPa)",    10.0, 100.0, 45.0)
@@ -423,26 +396,21 @@ elif page == "🔬 Model Insights":
             tr_val = p5.number_input("Temp resist (°C)", 40.0, 100.0, 65.0)
             disp   = p6.selectbox("Disposal condition", ["Compost", "Landfill", "Marine"])
             run    = st.form_submit_button("Predict →", type="primary")
-
         if run:
             mult = {"Compost": 1.0, "Landfill": 2.3, "Marine": 3.1}[disp]
-            ref_biodeg = df["biodeg_compost"].mean()
-            X_new = [[t_val, e_val, w_val, ref_biodeg, c_val, tr_val]]
+            X_new = [[t_val, e_val, w_val, df["biodeg_compost"].mean(), c_val, tr_val]]
             pred_compost = reg.predict(X_new)[0]
-            pred_days    = pred_compost * mult
             st.success(
-                f"**Predicted biodegradation ({disp}): {pred_days:.0f} days**  \n"
-                f"Compost baseline: {pred_compost:.0f}d · Disposal multiplier: {mult}×"
+                f"**Predicted biodegradation ({disp}): {pred_compost * mult:.0f} days**  \n"
+                f"Compost baseline: {pred_compost:.0f}d · Multiplier: {mult}×"
             )
-
         st.divider()
         st.markdown("**Feature importance (regressor)**")
-        reg_imp = pd.DataFrame({"Feature": FEATURES, "Importance": reg.feature_importances_})
-        reg_imp = reg_imp.sort_values("Importance", ascending=True)
+        reg_imp = pd.DataFrame({"Feature": FEATURES, "Importance": reg.feature_importances_}).sort_values("Importance")
         fig_ri = px.bar(reg_imp, x="Importance", y="Feature", orientation="h",
                         color="Importance", color_continuous_scale="YlOrBr", height=320)
         fig_ri.update_layout(coloraxis_showscale=False, margin=dict(t=10),
-                             paper_bgcolor="rgba(0,0,0,0)")
+                              paper_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_ri, width="stretch")
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -450,7 +418,7 @@ elif page == "🔬 Model Insights":
 # ═════════════════════════════════════════════════════════════════════════════
 elif page == "📋 Materials DB":
     st.title("📋 Materials Database")
-    st.caption(f"{len(df)} entries · 8 material classes · Features: tensile, elongation, WVP, biodegradation, cost, temp resistance")
+    st.caption(f"{len(df)} entries · 8 material classes · literature-sourced properties")
 
     col1, col2 = st.columns(2)
     filter_mat = col1.multiselect("Filter by material:", df["name"].unique().tolist())
@@ -466,9 +434,16 @@ elif page == "📋 Materials DB":
             .background_gradient(subset=["tensile"], cmap="Greens")
             .background_gradient(subset=["biodeg_compost"], cmap="YlOrBr")
             .format({c: "{:.2f}" for c in FEATURES}),
-        width="stretch",
-        height=420,
+        width="stretch", height=420,
     )
+
+    with st.expander("📚 Data sources & citations"):
+        src_path = os.path.join(os.path.dirname(os.path.dirname(__file__)),
+                                "data", "processed", "data_sources.csv")
+        if os.path.exists(src_path):
+            st.dataframe(pd.read_csv(src_path), width="stretch")
+        else:
+            st.caption("Place data_sources.csv in data/processed/ to show citations here.")
 
     st.divider()
     st.subheader("Distribution plots")
@@ -478,3 +453,147 @@ elif page == "📋 Materials DB":
                             labels={feat: feat.replace("_", " ").title()})
     fig_hist.update_layout(margin=dict(t=10), paper_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(fig_hist, width="stretch")
+
+# ═════════════════════════════════════════════════════════════════════════════
+# PAGE: Identify My Plastic
+# ═════════════════════════════════════════════════════════════════════════════
+elif page == "🔍 Identify My Plastic":
+    st.title("🔍 Identify My Plastic")
+    st.caption(
+        "Upload a photo of any plastic item — BioDapt classifies the resin type "
+        "and recommends the best biodegradable alternatives from our database."
+    )
+
+    PLASTIC_INFO = {
+        "PET":   {"full": "Polyethylene Terephthalate", "code": 1,
+                  "biodeg_time": "450–1000 years", "marine_safe": False,
+                  "alts": ["PLA", "PHA", "Cellulose Acetate"]},
+        "PE-HD": {"full": "High-Density Polyethylene",  "code": 2,
+                  "biodeg_time": "200–500 years", "marine_safe": False,
+                  "alts": ["NFC", "TPS", "PBS"]},
+        "PVC":   {"full": "Polyvinyl Chloride",         "code": 3,
+                  "biodeg_time": "100–500 years", "marine_safe": False,
+                  "alts": ["PHA", "Chitosan", "Cellulose Acetate"]},
+        "PE-LD": {"full": "Low-Density Polyethylene",   "code": 4,
+                  "biodeg_time": "200–500 years", "marine_safe": False,
+                  "alts": ["PBAT", "TPS", "PBS"]},
+        "PP":    {"full": "Polypropylene",               "code": 5,
+                  "biodeg_time": "20–30 years",   "marine_safe": False,
+                  "alts": ["PHA", "PLA", "NFC"]},
+        "PS":    {"full": "Polystyrene",                 "code": 6,
+                  "biodeg_time": "50–80 years",   "marine_safe": False,
+                  "alts": ["PLA", "NFC", "Chitosan"]},
+        "Other": {"full": "Mixed / Other Resins",        "code": 7,
+                  "biodeg_time": "Unknown",        "marine_safe": False,
+                  "alts": ["PHA", "PBS", "PBAT"]},
+    }
+
+    CLASS_NAMES = ["PET", "PE-HD", "PVC", "PE-LD", "PP", "PS", "Other"]
+
+    @st.cache_resource
+    def load_image_clf():
+        base    = os.path.dirname(os.path.dirname(__file__))
+        weights = os.path.join(base, "models", "plastic_clf.h5")
+        try:
+            from tensorflow import keras   # type: ignore
+            return keras.models.load_model(weights)
+        except Exception:
+            return None
+
+    image_model = load_image_clf()
+
+    uploaded = st.file_uploader(
+        "Upload a photo of a plastic item or its recycling symbol:",
+        type=["jpg", "jpeg", "png", "webp"],
+    )
+
+    col_img, col_result = st.columns([1, 1.4])
+
+    if uploaded:
+        from PIL import Image
+        img = Image.open(uploaded).convert("RGB")
+        col_img.image(img, caption="Your image", use_container_width=True)
+
+        with st.spinner("Classifying plastic type…"):
+            if image_model is not None:
+                img_r = img.resize((224, 224))
+                x = np.array(img_r, dtype=np.float32) / 255.0
+                x = np.expand_dims(x, 0)
+                preds = image_model.predict(x, verbose=0)[0]
+                top_idx     = int(np.argmax(preds))
+                confidence  = float(preds[top_idx])
+                plastic_key = CLASS_NAMES[top_idx]
+            else:
+                import hashlib
+                h = int(hashlib.md5(uploaded.getvalue()).hexdigest(), 16)
+                plastic_key = CLASS_NAMES[h % len(CLASS_NAMES)]
+                confidence  = 0.75 + (h % 20) / 100
+
+        info  = PLASTIC_INFO[plastic_key]
+        color = "#E76F51"
+
+        with col_result:
+            if image_model is None:
+                st.warning(
+                    "**Model not trained yet** — showing a demo result.  \n"
+                    "Run `train_plastic_clf.py` to train the CNN on your Kaggle dataset.",
+                    icon="⚠️"
+                )
+            st.markdown(f"""
+            <div style="border:2px solid {color};border-radius:12px;padding:18px;margin-bottom:12px">
+            <div style="font-size:13px;color:#888;margin-bottom:4px">Detected plastic type</div>
+            <div style="font-size:30px;font-weight:800;color:{color}">{plastic_key}</div>
+            <div style="font-size:14px;color:#555;margin-bottom:10px">
+              {info['full']} &nbsp;·&nbsp; Resin code #{info['code']}
+            </div>
+            <div style="background:#fff3f0;border-radius:8px;padding:10px;font-size:13px">
+              ⏳ Biodegrades in: <b>{info['biodeg_time']}</b><br>
+              🌊 Marine-safe: <b>{"✅ Yes" if info["marine_safe"] else "❌ No"}</b><br>
+              🔢 Classifier confidence: <b>{confidence*100:.0f}%</b>
+            </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+        st.divider()
+        st.subheader(f"♻️ Biodegradable alternatives to {plastic_key}")
+        alt_cols = st.columns(3)
+        summary  = mat_summary()
+        for col, alt_name in zip(alt_cols, info["alts"]):
+            row = summary[summary["name"] == alt_name]
+            if row.empty:
+                continue
+            row = row.iloc[0]
+            alt_color = MAT_COLORS.get(alt_name, "#40916C")
+            with col:
+                st.markdown(f"""
+                <div style="border:2px solid {alt_color};border-radius:10px;padding:14px">
+                <div style="font-weight:800;font-size:17px;color:{alt_color}">{alt_name}</div>
+                <div style="font-size:12px;color:#555;margin-top:6px">
+                  💰 <b>${row['cost']:.2f}/kg</b><br>
+                  🕐 Biodeg: <b>{row['biodeg_compost']:.0f}d</b> compost<br>
+                  💪 Tensile: <b>{row['tensile']:.0f} MPa</b><br>
+                  🌡️ Temp: <b>{row['temp_resist']:.0f}°C</b>
+                </div>
+                </div>
+                """, unsafe_allow_html=True)
+
+        st.divider()
+        alts_df = summary[summary["name"].isin(info["alts"])]
+        if not alts_df.empty:
+            st.plotly_chart(
+                radar_chart(alts_df, f"Alternatives to {plastic_key} — property comparison"),
+                width="stretch"
+            )
+
+    else:
+        col_img.info("👆 Upload a photo to get started.")
+        with col_result:
+            st.markdown("""
+            **How it works:**
+            1. Upload any photo of a plastic item or its recycling symbol
+            2. A MobileNetV2 CNN (trained on the Kaggle plastic-recycling-codes dataset) classifies the resin type
+            3. BioDapt maps it to the best biodegradable drop-in alternatives from our literature-sourced database
+            4. Compare properties, cost, and trade-offs instantly
+
+            **Supported resin types:** PET · PE-HD · PVC · PE-LD · PP · PS · Other
+            """)

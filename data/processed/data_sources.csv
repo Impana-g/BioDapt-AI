@@ -1,0 +1,19 @@
+Material,Property,Source
+PLA,tensile (35–65 MPa),Auras et al. (2004) J. Plast. Film Sheet 20(4):285–313
+PLA,biodeg_compost (60–180 d),Rudnik & Briassoulis (2011) J. Polym. Environ. 19:18–39
+PLA,cost (1.5–2.5 $/kg),European Bioplastics Market Data 2022
+PHA,tensile (20–45 MPa),Chen G.Q. (2009) Chem. Soc. Rev. 38:2434–2446
+PHA,biodeg_compost (90–270 d),Laycock et al. (2013) Prog. Polym. Sci. 38:536–583
+PHA,cost (3.5–5.2 $/kg),Aeschelmann & Carus (2015) Biobased Building Blocks Report
+TPS,tensile (5–25 MPa),Avérous & Boquillon (2004) Carbohydr. Polym. 56:111–122
+TPS,elongation (10–200%),Avérous (2004) J. Macromol. Sci. 44:231–274
+Chitosan,tensile (30–70 MPa),Rhim et al. (2013) Prog. Polym. Sci. 38:1629–1652
+Chitosan,app_pharma (high),Dutta et al. (2009) Biotechnol. Adv. 27:334–347
+NFC,tensile (50–80 MPa),Siracusa et al. (2019) Polymers 11(11):1813
+NFC,wvp (6–20),Lavoine et al. (2012) Carbohydr. Polym. 90:735–764
+PBAT,elongation (200–700%),Witt et al. (2001) J. Polym. Environ. 9:57–63
+PBAT,biodeg_compost (90–200 d),Kasirajan & Ngouajio (2012) HortTechnology 22:277–289
+PBS,tensile (25–45 MPa),Xu & Guo (2010) Biotechnol. J. 5:1149–1163
+Cellulose Acetate,biodeg_compost (180–480 d),Ach (1993) J. Macromol. Sci. 30:727–731
+All,temp_resist ranges,Jabeen et al. (2015) Materials 8:4219–4232
+All,WVP values,Siracusa (2012) Int. J. Polym. Sci. 2012:983401
